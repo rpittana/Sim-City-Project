@@ -9,13 +9,17 @@ using namespace std;
 class Grid {
     public:
         Grid(); //default constructor
-        Grid(int pop, int pol); //population and pollution
-
+        Grid(string type); //type constructor
+        Grid(string type, int pop, int pol); //type, population and pollution
+        //getter and setters 
+        void setType(string tempType);
+        string getType() const;
         void setPop(int tempPop);
         int getPop() const;
         void setPol(int tempPol);
         int getPol() const;
     private:
+        string type;
         int pop; //population
         int pol; //pollution
 };
