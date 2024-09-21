@@ -5,6 +5,8 @@
 #include <string>
 #include "grid.h"
 
+ifstream file("region1.csv"); //input file
+ifstream config("config.txt"); //config file
 vector<vector<Grid>> grids;
 
 void print() {
@@ -16,13 +18,14 @@ void print() {
     }
 }
 int main() {
-    ifstream file("region1.csv"); //input file
     string line;
 
-    int tMax = 20; //max timesteps
-    int rRate = 5; //refresh rate
+    int tMax = 0; //max timesteps
+    int rRate = 0; //refresh rate
+    int workers = 0; //available workers
+    int goods = 0; //available goods
 
-    // Read the file line by line
+    // Read the region data line by line
     while (getline(file, line)) {
         vector<Grid> row;
         stringstream ss(line);
@@ -38,11 +41,28 @@ int main() {
         // Add the row to the 2D vector
         grids.push_back(row);
     }
-
-    
+    // Read in config file
+    while (getline(config, line)) {
+            istringstream iss(line);
+            string key, value;
+            if (std::getline(iss, key, '=') && std::getline(iss, value)) {
+            // Assign values to variables based on keys
+            if (key == "maxTimeSteps") {
+                tMax = stoi(value);
+            } else if (key == "refreshRate") {
+                rRate = stoi(value);
+            }
+        }
+    }
+    //for loop timestep, will eventually read from config file
+    for(int t = 0; t < tMax; t++) {
+        
+    }
 
     // Output the data to verify
     print();
+    cout<<tMax<<endl;
+    cout<<rRate<<endl;
 
     return 0;
 }
