@@ -55,7 +55,13 @@ int main() {
         }
     }
     //for loop timestep, will eventually read from config file
+    int refresh = rRate;
     for(int t = 0; t < tMax; t++) {
+        if(refresh == 0) {
+            print();
+            refresh = rRate;
+        }
+        refresh = refresh - 1;
         
     }
 
