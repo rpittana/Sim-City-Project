@@ -6,16 +6,25 @@ Grid::Grid() {
     pop = 0;
     pol = 0;
     type = "";
+    growth = false;
 }
 Grid::Grid(string s) {
     pop = 0;
     pol = 0;
     type = s; 
+    growth = false;
 }
 Grid::Grid(string s, int p, int l) {
     pop = p;
     pol = l;
     type = s;
+    growth = false;
+}
+void Grid::setGrowth(bool temp) {
+    growth = temp;
+}
+bool Grid::getGrowth() {
+    return growth;
 }
 void Grid::setType(string tempType) {
     type = tempType;

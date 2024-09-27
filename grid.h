@@ -13,6 +13,8 @@ class Grid {
         Grid(string type, int pop, int pol); //type, population and pollution
         //getter and setters 
         void setType(string tempType);
+        void setGrowth(bool temp);
+        bool getGrowth();
         string getType() const;
         void setPop(int tempPop);
         int getPop() const;
@@ -22,5 +24,6 @@ class Grid {
         string type;
         int pop; //population
         int pol; //pollution
+        bool growth; //whether the grid is set to grow or not
 };
 #endif
