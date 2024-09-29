@@ -5,8 +5,8 @@
 class Residential : public Cell {
     public:
         Residential(int x, int y);
+        char getType();
         bool canGrow();
-        void grow();
     private:
         char displayChar;
 };

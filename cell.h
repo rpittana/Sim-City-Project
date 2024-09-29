@@ -8,16 +8,20 @@ class Cell {
     public:
         Cell(int x, int y);
         int getPopulation();
+        char getType();
         void addNeighbor(Cell* z);
         friend bool operator< (Cell const& lhs, Cell const& rhs);
         bool canGrow();
+        void setGrowth(bool r);
         void grow();
+        bool hasPower();
         int getAdjacentPopulation();
-    private:
+    protected:
         vector<Cell*> neighbors;
         int population;
         int xCoord;
         int yCoord;
+        bool setToGrow;
 };
 
 #endif
