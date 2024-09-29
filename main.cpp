@@ -116,23 +116,32 @@ int main() {
                 }
             }
         }
-    
-    
+    int refreshRateReset = refreshRate;
+    cout<<"Initial Region State:"<<endl;
     print();
-
-    for(int y = 0; y < grid.size(); y++) { // check each cell if it can grow
-        for(int x = 0; x < grid[y].size(); x++) {
-            grid[y][x]->canGrow();
-        }
-    }
-    for(int y = 0; y < grid.size(); y++) { // check each cell if it is marked to grow then grow
-        for(int x = 0; x < grid[y].size(); x++) {
-            if(grid[y][x]->getGrowth()) {
-                grid[y][x]->grow();
+    for(int step = 0; step < timeStepMax; step++) {
+        for(int y = 0; y < grid.size(); y++) { // check each cell if it can grow
+            for(int x = 0; x < grid[y].size(); x++) {
+                grid[y][x]->canGrow();
             }
         }
+        for(int y = 0; y < grid.size(); y++) { // check each cell if it is marked to grow then grow
+            for(int x = 0; x < grid[y].size(); x++) {
+                if(grid[y][x]->getGrowth()) {
+                    grid[y][x]->grow();
+                }
+            }
+        }
+        refreshRate--;
+        /*if(refreshRate == 0) {
+            refreshRate = refreshRateReset;
+            print();
+        }*/
+       cout<<endl<<"Time step "<<step + 1<<":"<<endl;
+       print();
     }
 
+    cout<<endl<<"Final Region State:"<<endl;
     print();
 
 }
