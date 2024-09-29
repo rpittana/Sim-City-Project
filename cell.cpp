@@ -4,6 +4,16 @@ Cell::Cell(int y, int x) {
     xCoord = x;
     yCoord = y;
     population = 0;
+    setToGrow = false;
+}
+vector<Cell*> Cell::getNeighbors() {
+    return neighbors;
+}
+int Cell::getX() {
+    return xCoord;
+}
+int Cell::getY() {
+    return yCoord;
 }
 int Cell::getPopulation() {
     return population;
@@ -26,8 +36,12 @@ bool Cell::canGrow() {
 void Cell::setGrowth(bool r) {
     setToGrow = r;
 }
+bool Cell::getGrowth() {
+    return setToGrow;
+}
 void Cell::grow() {
     population++;
+    setToGrow = false;
 }
 
 int Cell::getAdjacentPopulation() { //returns the total population of all surronding 

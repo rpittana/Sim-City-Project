@@ -6,7 +6,7 @@ class Industrial : public Cell {
     public:
         Industrial(int y, int x);
         char getType() override;
-        bool canGrow();
+        bool canGrow() override;
     private:
         char displayChar;
 };

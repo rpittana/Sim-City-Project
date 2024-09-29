@@ -9,10 +9,14 @@ class Cell {
         Cell();
         Cell(int y, int x);
         int getPopulation();
+        vector<Cell*> getNeighbors();
+        int getX();
+        int getY();
         virtual char getType();
         void addNeighbor(Cell* z);
         friend bool operator< (Cell const& lhs, Cell const& rhs);
-        bool canGrow();
+        virtual bool canGrow();
+        bool getGrowth();
         void setGrowth(bool r);
         void grow();
         virtual bool hasPower();

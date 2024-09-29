@@ -40,7 +40,7 @@ int main() {
             istringstream iss(line);
             string key, value;
             if (std::getline(iss, key, ':') && std::getline(iss, value)) {
-            // Assign values to variables based on keys
+            //assign values to variables based on keys
             if (key == "Region Layout") {
                 regionFile = value;
             } 
@@ -96,9 +96,44 @@ int main() {
         // Add the row to the 2D vector
         grid.push_back(row);
     }
+
+    //add the neighbors
+    for(int y = 0; y < grid.size(); y++) {
+        for(int x = 0; x < grid[y].size(); x++) {
+            for(int i = -1; i <= 1; i++) {
+                for(int j = -1; j <= 1; j++) {
+                    int newY =  y + i;
+                    int newX = x + j;
+                    if(newX >= 0 && newX < grid.size() && newY >= 0 && newY < grid[0].size()) { //make sure its not adding neighbors that are out of bounds
+                            if(newX == x && newY == y) { //make sure that it's not including itself as a neighbor
+                                continue;
+                            }
+                            else {
+                                grid[y][x]->addNeighbor(grid[newY][newX]);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    
+    
     print();
 
-    
+    for(int y = 0; y < grid.size(); y++) { // check each cell if it can grow
+        for(int x = 0; x < grid[y].size(); x++) {
+            grid[y][x]->canGrow();
+        }
+    }
+    for(int y = 0; y < grid.size(); y++) { // check each cell if it is marked to grow then grow
+        for(int x = 0; x < grid[y].size(); x++) {
+            if(grid[y][x]->getGrowth()) {
+                grid[y][x]->grow();
+            }
+        }
+    }
+
+    print();
 
 }
 

@@ -6,7 +6,7 @@ class Commercial : public Cell {
     public:
         Commercial(int y, int x);
         char getType() override;
-        bool canGrow();
+        bool canGrow() override;
     private:
         char displayChar;
 };
