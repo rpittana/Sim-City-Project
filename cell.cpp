@@ -1,8 +1,9 @@
 #include "cell.h"
 
-Cell::Cell(int x, int y) {
+Cell::Cell(int y, int x) {
     xCoord = x;
     yCoord = y;
+    population = 0;
 }
 int Cell::getPopulation() {
     return population;
@@ -14,7 +15,7 @@ void Cell::addNeighbor(Cell* z) {
     neighbors.push_back(z);
 }
 bool operator< (Cell const& lhs, Cell const& rhs) {
-    lhs.population < rhs.population;
+    return lhs.population < rhs.population;
 }
 bool Cell::hasPower() {
     return false;

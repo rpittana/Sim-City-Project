@@ -4,8 +4,8 @@
 
 class Residential : public Cell {
     public:
-        Residential(int x, int y);
-        char getType();
+        Residential(int y, int x);
+        char getType() override;
         bool canGrow();
     private:
         char displayChar;

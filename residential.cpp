@@ -1,6 +1,6 @@
 #include "residential.h"
 
-Residential::Residential(int x, int y) : Cell(x, y) {
+Residential::Residential(int y, int x) : Cell(y, x) {
     displayChar = 'R';
 }
 char Residential::getType() {
@@ -12,6 +12,7 @@ bool Residential::canGrow() {
         for(int i = 0; i<neighbors.size(); i++) {
             if(neighbors[i]->hasPower()) { //if adjacent to a powerline then grow
                 setGrowth(true);
+                return true;
             }
             if(neighbors[i]->getPopulation() > population) { // if the neighbor has a population greater than 0
                 numContributers++;
@@ -19,8 +20,9 @@ bool Residential::canGrow() {
         }
         if(numContributers >= 1) {//if adjacent to atleast 1 cell with atleast 1 population then grow
             setGrowth(true);
+            return true;
         }
         
     }
-    
+    return false;
 }

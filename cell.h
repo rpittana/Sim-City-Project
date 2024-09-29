@@ -6,9 +6,10 @@ using namespace std;
 
 class Cell {
     public:
-        Cell(int x, int y);
+        Cell();
+        Cell(int y, int x);
         int getPopulation();
-        char getType();
+        virtual char getType();
         void addNeighbor(Cell* z);
         friend bool operator< (Cell const& lhs, Cell const& rhs);
         bool canGrow();

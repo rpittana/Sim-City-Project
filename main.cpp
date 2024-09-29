@@ -1,0 +1,102 @@
+#include "cell.h"
+#include "residential.h"
+#include <vector>
+#include <iostream>
+#include <fstream>
+#include <sstream>
+
+using namespace std;
+
+ifstream config("config.txt"); //config file
+string regionFile;
+int timeStepMax;
+int refreshRate;
+string line;
+vector<vector<Cell*>> grid; // main 2d grid of cells
+int workers;
+int goods;
+
+void print() {
+    for (int i = 0; i < grid.size(); i++) {
+        for (int j = 0; j < grid[i].size(); j++) {
+            cout << grid[i][j]->getType();
+            if(grid[i][j]->getPopulation() > 0) {
+                cout<<"("<<grid[i][j]->getPopulation()<<")" << " ";
+            }
+            else{
+                cout<<" ";
+            }
+        }
+        cout << endl; // New line for each row 
+    }
+}
+
+int main() {
+    //read in config file
+    while (getline(config, line)) {
+            istringstream iss(line);
+            string key, value;
+            if (std::getline(iss, key, ':') && std::getline(iss, value)) {
+            // Assign values to variables based on keys
+            if (key == "Region Layout") {
+                regionFile = value;
+            } 
+            else if (key == "Time Limit") {
+                timeStepMax = stoi(value);
+            } 
+            else if (key == "Refresh Rate") {
+                refreshRate = stoi(value);
+            }
+        }
+    }
+
+    ifstream region(regionFile); //read in region file
+
+    //read the region data line by line
+    int tempY = 0;
+    while (getline(region, line)) {
+        vector<Cell*> row;
+        stringstream ss(line);
+        string item; //string for type
+
+        //split the line by commas and create objects to pushback onto 2d vector
+        while (getline(ss, item, ',')) {
+            switch(item[0]) {
+                case 'R':
+                    row.push_back(new Residential(tempY, grid.size()));
+                    break;
+                case 'I':
+                    row.push_back(new Cell(tempY, grid.size()));
+                    break;
+                case 'C':
+                    row.push_back(new Cell(tempY, grid.size()));
+                    break;
+                case '-':
+                    row.push_back(new Cell(tempY, grid.size()));
+                    break;
+                case 'T':
+                    row.push_back(new Cell(tempY, grid.size()));
+                    break;
+                case '#':
+                    row.push_back(new Cell(tempY, grid.size()));
+                    break;
+                case 'P':
+                    row.push_back(new Cell(tempY, grid.size()));
+                    break;
+                case ' ':
+                    row.push_back(new Cell(tempY, grid.size()));
+                    break;
+            }
+            tempY++;
+        }
+
+        // Add the row to the 2D vector
+        grid.push_back(row);
+    }
+    print();
+
+    
+
+}
+
+
