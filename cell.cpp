@@ -30,7 +30,7 @@ bool operator< (Cell const& lhs, Cell const& rhs) {
 bool Cell::hasPower() {
     return false;
 }
-bool Cell::canGrow() {
+bool Cell::canGrow(int availableWorkers, int availableGoods) {
     return false;
 }
 void Cell::setGrowth(bool r) {

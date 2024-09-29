@@ -6,7 +6,7 @@ Residential::Residential(int y, int x) : Cell(y, x) {
 char Residential::getType() {
     return displayChar;
 }
-bool Residential::canGrow() {
+bool Residential::canGrow(int availableWorkers, int availableGoods) {
     if(population == 0) {
         int numContributers = 0; //number of adjacent cells that have greater than or equal population to the cell
         for(int i = 0; i<neighbors.size(); i++) {

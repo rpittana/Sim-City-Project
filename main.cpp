@@ -3,6 +3,7 @@
 #include "utilities.h"
 #include "industrial.h"
 #include "commercial.h"
+#include <algorithm>
 #include <vector>
 #include <iostream>
 #include <fstream>
@@ -30,7 +31,7 @@ void print() {
                 cout<<" ";
             }
         }
-        cout << endl; // New line for each row 
+        cout << endl; //new line for each row 
     }
 }
 
@@ -104,7 +105,7 @@ int main() {
                 for(int j = -1; j <= 1; j++) {
                     int newY =  y + i;
                     int newX = x + j;
-                    if(newX >= 0 && newX < grid.size() && newY >= 0 && newY < grid[0].size()) { //make sure its not adding neighbors that are out of bounds
+                    if(newX >= 0 && newX < grid[0].size() && newY >= 0 && newY < grid.size()) { //make sure its not adding neighbors that are out of bounds
                             if(newX == x && newY == y) { //make sure that it's not including itself as a neighbor
                                 continue;
                             }
@@ -117,21 +118,75 @@ int main() {
             }
         }
     int refreshRateReset = refreshRate;
+    bool wasChange = false;
+    
     cout<<"Initial Region State:"<<endl;
     print();
     for(int step = 0; step < timeStepMax; step++) {
-        for(int y = 0; y < grid.size(); y++) { // check each cell if it can grow
+        vector<Cell*> industrialList;
+        vector<Cell*> commercialList;
+        vector<Cell*> residentialList;
+        for(int y = 0; y < grid.size(); y++) { // check each cell if it can grow with available resources
             for(int x = 0; x < grid[y].size(); x++) {
-                grid[y][x]->canGrow();
+                grid[y][x]->canGrow(workers,goods);
             }
         }
+
         for(int y = 0; y < grid.size(); y++) { // check each cell if it is marked to grow then grow
             for(int x = 0; x < grid[y].size(); x++) {
                 if(grid[y][x]->getGrowth()) {
-                    grid[y][x]->grow();
+                    if(grid[y][x]->getType() == 'R') { // rules for if the cell is Residential
+                        residentialList.push_back(grid[y][x]);
+                        wasChange = true;
+                    }
+                    if(grid[y][x]->getType() == 'I') { // store in list for priotization for if the cell is Industrial
+                        industrialList.push_back(grid[y][x]);
+                        wasChange = true;
+                    }
+                    if(grid[y][x]->getType() == 'C') { // store in list for priotization for if the cell is commercial
+                        commercialList.push_back(grid[y][x]);
+                        wasChange = true;
+                    }
+                    
                 }
             }
         }
+        
+        Cell* winnerCell; //we are going to pick a winning Cell that gets to grow after competing for limited resources which is assumed the first one from the list after sorting
+        
+        //because industrial fights over a limited resource, workers, we need to implement a priotization for which cell gets to grow
+        for(int k = 0; k < industrialList.size(); k++) {  //while there are enough workers
+            std::sort(industrialList.begin(), industrialList.end(), [](Cell* a, Cell* b) {
+                return *a < *b; // Dereference pointers to use the overloaded operator
+            });
+            winnerCell = industrialList[0];
+            for(int i = 0; i < industrialList.size(); i++) {
+                if(industrialList[i]->getPopulation() < winnerCell->getPopulation()) { //if the population is less than before, we know we've found our winner and exit
+                    break;
+                } else if(industrialList[i]->getAdjacentPopulation() > winnerCell->getAdjacentPopulation()){ //if the adjacentPopulation is bigger, its our winner
+                    winnerCell = industrialList[i];
+                } else if(industrialList[i]->getY() < winnerCell->getY()) { //if the cell has a smaller y
+                    winnerCell = industrialList[i];
+                } else if(industrialList[i]->getX() < winnerCell->getX()) { //if the cell has a smaller x
+                    winnerCell = industrialList[i];
+                }
+            }
+            if(workers >= 2) {
+                winnerCell->grow();
+                workers = workers - 2;
+                goods++;
+                winnerCell->setGrowth(false);
+                //remove the winnerCell from the list
+                industrialList.erase(std::remove_if(industrialList.begin(), industrialList.end(),[winnerCell](Cell* cell) { return cell == winnerCell; }),industrialList.end());
+            }
+            
+        }
+
+        for(int i = 0; i < residentialList.size(); i++) {
+            residentialList[i]->grow();
+            workers++;
+        }
+
         refreshRate--;
         /*if(refreshRate == 0) {
             refreshRate = refreshRateReset;
@@ -139,11 +194,16 @@ int main() {
         }*/
        cout<<endl<<"Time step "<<step + 1<<":"<<endl;
        print();
+       cout<<"Workers: "<<workers<<", Goods: "<<goods<<endl;
+
+       if(wasChange == false) { // makes the loop stop if there was no change between time steps
+        break;
+       }
+       wasChange = false;
     }
 
     cout<<endl<<"Final Region State:"<<endl;
     print();
-
 }
 
 

@@ -15,7 +15,7 @@ class Cell {
         virtual char getType();
         void addNeighbor(Cell* z);
         friend bool operator< (Cell const& lhs, Cell const& rhs);
-        virtual bool canGrow();
+        virtual bool canGrow(int availableWorkers, int availableGoods);
         bool getGrowth();
         void setGrowth(bool r);
         void grow();
