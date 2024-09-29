@@ -1,5 +1,8 @@
 #include "cell.h"
 #include "residential.h"
+#include "utilities.h"
+#include "industrial.h"
+#include "commercial.h"
 #include <vector>
 #include <iostream>
 #include <fstream>
@@ -66,22 +69,22 @@ int main() {
                     row.push_back(new Residential(tempY, grid.size()));
                     break;
                 case 'I':
-                    row.push_back(new Cell(tempY, grid.size()));
+                    row.push_back(new Industrial(tempY, grid.size()));
                     break;
                 case 'C':
-                    row.push_back(new Cell(tempY, grid.size()));
+                    row.push_back(new Commercial(tempY, grid.size()));
                     break;
                 case '-':
-                    row.push_back(new Cell(tempY, grid.size()));
+                    row.push_back(new Utilities(tempY, grid.size(), '-'));
                     break;
                 case 'T':
-                    row.push_back(new Cell(tempY, grid.size()));
+                    row.push_back(new Utilities(tempY, grid.size(), 'T'));
                     break;
                 case '#':
-                    row.push_back(new Cell(tempY, grid.size()));
+                    row.push_back(new Utilities(tempY, grid.size(), '#'));
                     break;
                 case 'P':
-                    row.push_back(new Cell(tempY, grid.size()));
+                    row.push_back(new Utilities(tempY, grid.size(), 'P'));
                     break;
                 case ' ':
                     row.push_back(new Cell(tempY, grid.size()));

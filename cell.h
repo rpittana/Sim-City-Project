@@ -15,7 +15,7 @@ class Cell {
         bool canGrow();
         void setGrowth(bool r);
         void grow();
-        bool hasPower();
+        virtual bool hasPower();
         int getAdjacentPopulation();
     protected:
         vector<Cell*> neighbors;
