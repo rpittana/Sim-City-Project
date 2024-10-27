@@ -45,12 +45,14 @@ void printWithPollution(int x1, int y1, int x2, int y2) {
                 if(grid[x][y]->getPollution() > 0) {
                     for(int i = 0; i < grid[x][y]->getPollution(); i++) { //add () around the cell to simulate pollution
                         cout<<"(";
+                        totalPol++; //counting total pollution
                     }
                     cout<<grid[x][y]->getPopulation();
                     for(int i = 0; i < grid[x][y]->getPollution(); i++) {
                         cout<<")";
                     }
                     cout<<" ";
+                    
                 } else { //otherwise just show the population if pollution is 0
                     cout<<grid[x][y]->getPopulation()<< " ";
                 }
@@ -60,6 +62,7 @@ void printWithPollution(int x1, int y1, int x2, int y2) {
                 if(grid[x][y]->getPollution() > 0) {
                     for(int i = 0; i < grid[x][y]->getPollution(); i++) { //add () around the cell to simulate pollution
                         cout<<"(";
+                        totalPol++;
                     }
                     cout<<grid[x][y]->getType();
                     for(int i = 0; i < grid[x][y]->getPollution(); i++) {
@@ -70,7 +73,19 @@ void printWithPollution(int x1, int y1, int x2, int y2) {
                     cout<<grid[x][y]->getType()<<" ";
                 }
             }
+            switch(grid[x][y]->getType()) { //totalling up populations of each type within specified area
+                case 'R':
+                    totalResPop = totalResPop + grid[x][y]->getPopulation();
+                    break;
+                case 'I':
+                    totalIndPop = totalIndPop + grid[x][y]->getPopulation();
+                    break;
+                case 'C':
+                    totalComPop = totalComPop + grid[x][y]->getPopulation();
+                    break;
+            }
         }
+        
         cout << endl; //new line for each row
     }
 }
@@ -309,7 +324,37 @@ int main() {
     cout<<endl<<"Final Regional Pollution State: "<<endl;
     spreadPollution();
     printWithPollution(0,0,grid.size(),grid[0].size());
+    cout<<"Total Pollution: "<<totalPol<<endl;
+    cout<<endl<<"Enter in coordinates for a rectangular area within the region, x1 and y1 should be the top left corner of the rectange"<<endl;
+    cout<<"x2 and y2 should be the bottom right corner. Enter each x and y coordinate one at a time."<<endl;
+    int x1, x2, y1, y2;
+    cout<<"x1: ";
+    cin>>x1;
+    cout<<"y1: ";
+    cin>>y1;
+    cout<<"x2: ";
+    cin>>x2;
+    cout<<"y2: ";
+    cin>>y2;
+    cout<<endl;
 
+    totalComPop = 0;
+    totalIndPop = 0;
+    totalResPop = 0;
+    totalPol = 0;
+    if(x1 >= 0 && x1 < grid[0].size() && y1 >= 0 && y1 < grid.size()) {
+        if(x2 >= 0 && x2 < grid[0].size() && y2 >= 0 && y2 < grid.size()) { //checking if it is within bounds
+            printWithPollution(x1,y1,x2,y2);
+        }
+        else {
+            cout<<"Invalid bounds"<<endl;
+        }
+    }
+    else {
+        cout<<"Invalid bounds"<<endl;
+    }
+    cout<<"Total specified commercial population: "<<totalComPop<<", Total specified industrial population: "<<totalIndPop<<", Total specified residential population: "<<totalResPop<<endl;
+    cout<<"Total Pollution: "<<totalPol<<endl;
 }
 
 

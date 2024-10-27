@@ -1,5 +1,10 @@
 Design developers: Aaron, Lethan, Keller, Sebastian, Ismali, and Roman
 
+IMPORTANT!!!!
+Region file MUST be csv.
+Pollution is represented by parenthesis, the number of () surrounding a cell represents the amount of pollution in that cell.
+Example: (-) A road with a pollution of 1, ((2)) A industrial cell with a population of 2 and a pollution of 1.
+
 Config file:
 Insert desired values for region file name, max time steps, and refresh rate AFTER the ":"
 The config file should look like this:
@@ -16,5 +21,8 @@ g++ main.cpp cell.cpp commercial.cpp industrial.cpp residential.cpp utilities.cp
 How to run:
 .\a.out
 
-No bonus
+Bonus:
+    Pollution is represented as parenthesis () surrounding each cell with the ammount of pollution increasing the amount of parenthesis surrounding
+    the cell. This feature allows the user to understand how much pollution a cell has AS WELL as its type or population.
+    Example: (-) A road with a pollution of 1, ((2)) A industrial cell with a population of 2 and a pollution of 1.
 No makefile
