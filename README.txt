@@ -2,16 +2,20 @@ Design developers: Aaron, Lethan, Keller, Sebastian, Ismali, and Roman
 
 IMPORTANT!!!!
 User will be prompted to insert the name of the config file, the user MUST include the extension to the file (.txt) when inputting it into the program
-Region file MUST be csv.
+Region file MUST be csv!!!!
 Pollution is represented by parenthesis, the number of () surrounding a cell represents the amount of pollution in that cell.
 Example: (-) A road with a pollution of 1, ((2)) A industrial cell with a population of 2 and a pollution of 1.
 
 Config file:
 Insert desired values for region file name, max time steps, and refresh rate AFTER the ":"
-The config file should look like this:
-    Region Layout:region1.csv
-    Time Limit:20
-    Refresh Rate:5
+!!!The config file MUST look like this:
+{
+Region Layout:region1.csv
+Time Limit:20
+Refresh Rate:5
+}
+ONLY include the 3 lines inbetween the brackets. The config file MUST only be 3 lines long.
+
 The name of the config file will be prompted at the beginnning of the program.
 DO NOT use txt files that were created in Windows or have the \r hex code symbol at the end of each line,
 otherwise the program will not correctly read in the name of the region.csv file.
