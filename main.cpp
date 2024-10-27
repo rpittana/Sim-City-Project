@@ -3,6 +3,9 @@
 #include "utilities.h"
 #include "industrial.h"
 #include "commercial.h"
+#include "pollution.h"
+#include "initialization.h"
+#include "output.h"
 #include <algorithm>
 #include <vector>
 #include <iostream>
@@ -24,182 +27,20 @@ int totalIndPop;
 int totalResPop;
 int totalPol;
 
-void print() {
-    for (int i = 0; i < grid.size(); i++) {
-        for (int j = 0; j < grid[i].size(); j++) {
-            if(grid[i][j]->getPopulation() > 0) { //show the population if its greater than 0
-                cout<<grid[i][j]->getPopulation()<< " ";
-            }
-            else{ //else show the type
-                cout<<grid[i][j]->getType()<<" ";
-            }
-        }
-        cout << endl; //new line for each row 
-    }
-}
-
-void printWithPollution(int x1, int y1, int x2, int y2) {
-    for(int x = x1; x < x2; x++) {
-        for(int y = y1; y < y2; y++) {
-            if(grid[x][y]->getPopulation() > 0) { //show the population if its greater than 0
-                if(grid[x][y]->getPollution() > 0) {
-                    for(int i = 0; i < grid[x][y]->getPollution(); i++) { //add () around the cell to simulate pollution
-                        cout<<"(";
-                        totalPol++; //counting total pollution
-                    }
-                    cout<<grid[x][y]->getPopulation();
-                    for(int i = 0; i < grid[x][y]->getPollution(); i++) {
-                        cout<<")";
-                    }
-                    cout<<" ";
-                    
-                } else { //otherwise just show the population if pollution is 0
-                    cout<<grid[x][y]->getPopulation()<< " ";
-                }
-                
-            }
-            else{ //else show the type
-                if(grid[x][y]->getPollution() > 0) {
-                    for(int i = 0; i < grid[x][y]->getPollution(); i++) { //add () around the cell to simulate pollution
-                        cout<<"(";
-                        totalPol++;
-                    }
-                    cout<<grid[x][y]->getType();
-                    for(int i = 0; i < grid[x][y]->getPollution(); i++) {
-                        cout<<")";
-                    }
-                    cout<<" ";
-                } else { //otherwise just show the type if pollution is 0
-                    cout<<grid[x][y]->getType()<<" ";
-                }
-            }
-            switch(grid[x][y]->getType()) { //totalling up populations of each type within specified area
-                case 'R':
-                    totalResPop = totalResPop + grid[x][y]->getPopulation();
-                    break;
-                case 'I':
-                    totalIndPop = totalIndPop + grid[x][y]->getPopulation();
-                    break;
-                case 'C':
-                    totalComPop = totalComPop + grid[x][y]->getPopulation();
-                    break;
-            }
-        }
-        
-        cout << endl; //new line for each row
-    }
-}
-
-void spreadPollution() { //function to spread pollution
-    for (int x = 0; x < grid.size(); x++) {
-        for (int y = 0; y < grid[x].size(); y++) {
-            if(grid[x][y]->getType() == 'I') { //if the cell is an industrial cell
-                int basePol = grid[x][y]->getPopulation(); //base pollution
-                for(int pol = basePol; pol > 0; pol--) {
-                    for(int i = -(basePol - pol); i <= (basePol - pol); i++) { //loops through adjacent tiles
-                        for(int j = -(basePol - pol); j <= (basePol - pol); j++) {
-                            int newY =  y + i;
-                            int newX = x + j;
-                            if(newX >= 0 && newX < grid[0].size() && newY >= 0 && newY < grid.size()) { //make sure its not checking cells that are out of bounds
-                                if(grid[newX][newY]->getPollution() < pol) { //if the pollution of the current cell is smaller than what it should be, replace it
-                                    grid[newX][newY]->setPollution(pol);
-                                }
-                            }
-                            
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
 int main() {
     //prompt for config file
-    cout<<"Name of config file (include extension ex. config.txt): ";
+    cout << "Name of config file (include extension ex. config.txt): ";
     cin >> configFile;
-    ifstream config(configFile); //config file
-    //read in config file
-    while (getline(config, line)) {
-            istringstream iss(line);
-            string key, value;
-            if (std::getline(iss, key, ':') && std::getline(iss, value)) {
-            //assign values to variables based on keys
-            if (key == "Region Layout") {
-                regionFile = value;
-            } 
-            else if (key == "Time Limit") {
-                timeStepMax = stoi(value);
-            } 
-            else if (key == "Refresh Rate") {
-                refreshRate = stoi(value);
-            }
-        }
-    }
 
-    ifstream region(regionFile); //read in region file
+    // Read configuration file
+    readConfigFile(configFile);
 
-    //read the region data line by line
-    int tempY = 0;
-    while (getline(region, line)) {
-        vector<Cell*> row;
-        stringstream ss(line);
-        string item; //string for type
+    // Read region file
+    readRegionFile(regionFile);
 
-        //split the line by commas and create objects to pushback onto 2d vector
-        while (getline(ss, item, ',')) {
-            switch(item[0]) {
-                case 'R':
-                    row.push_back(new Residential(tempY, grid.size()));
-                    break;
-                case 'I':
-                    row.push_back(new Industrial(tempY, grid.size()));
-                    break;
-                case 'C':
-                    row.push_back(new Commercial(tempY, grid.size()));
-                    break;
-                case '-':
-                    row.push_back(new Utilities(tempY, grid.size(), '-'));
-                    break;
-                case 'T':
-                    row.push_back(new Utilities(tempY, grid.size(), 'T'));
-                    break;
-                case '#':
-                    row.push_back(new Utilities(tempY, grid.size(), '#'));
-                    break;
-                case 'P':
-                    row.push_back(new Utilities(tempY, grid.size(), 'P'));
-                    break;
-                case ' ':
-                    row.push_back(new Cell(tempY, grid.size()));
-                    break;
-            }
-            tempY++;
-        }
+    // Initialize the grid and neighbors
+    initializeGrid();
 
-        // Add the row to the 2D vector
-        grid.push_back(row);
-    }
-
-    //add the neighbors
-    for(int y = 0; y < grid.size(); y++) {
-        for(int x = 0; x < grid[y].size(); x++) {
-            for(int i = -1; i <= 1; i++) {
-                for(int j = -1; j <= 1; j++) {
-                    int newY =  y + i;
-                    int newX = x + j;
-                    if(newX >= 0 && newX < grid[0].size() && newY >= 0 && newY < grid.size()) { //make sure its not adding neighbors that are out of bounds
-                            if(newX == x && newY == y) { //make sure that it's not including itself as a neighbor
-                                continue;
-                            }
-                            else {
-                                grid[y][x]->addNeighbor(grid[newY][newX]);
-                            }
-                        }
-                    }
-                }
-            }
-        }
     int refreshRateReset = refreshRate;
     bool wasChange = false;
     
@@ -328,14 +169,14 @@ int main() {
     cout<<endl<<"Enter in coordinates for a rectangular area within the region, x1 and y1 should be the top left corner of the rectange"<<endl;
     cout<<"x2 and y2 should be the bottom right corner. Enter each x and y coordinate one at a time."<<endl;
     int x1, x2, y1, y2;
-    cout<<"x1: ";
-    cin>>x1;
     cout<<"y1: ";
     cin>>y1;
-    cout<<"x2: ";
-    cin>>x2;
+    cout<<"x1: ";
+    cin>>x1;
     cout<<"y2: ";
     cin>>y2;
+    cout<<"x2: ";
+    cin>>x2;
     cout<<endl;
 
     totalComPop = 0;
@@ -344,7 +185,7 @@ int main() {
     totalPol = 0;
     if(x1 >= 0 && x1 < grid[0].size() && y1 >= 0 && y1 < grid.size()) {
         if(x2 >= 0 && x2 < grid[0].size() && y2 >= 0 && y2 < grid.size()) { //checking if it is within bounds
-            printWithPollution(x1,y1,x2,y2);
+            printWithPollution(y1,x1,y2,x2);
         }
         else {
             cout<<"Invalid bounds"<<endl;

@@ -1,6 +1,7 @@
 Design developers: Aaron, Lethan, Keller, Sebastian, Ismali, and Roman
 
 IMPORTANT!!!!
+User will be prompted to insert the name of the config file, the user MUST include the extension to the file (.txt) when inputting it into the program
 Region file MUST be csv.
 Pollution is represented by parenthesis, the number of () surrounding a cell represents the amount of pollution in that cell.
 Example: (-) A road with a pollution of 1, ((2)) A industrial cell with a population of 2 and a pollution of 1.
@@ -16,10 +17,11 @@ DO NOT use txt files that were created in Windows or have the \r hex code symbol
 otherwise the program will not correctly read in the name of the region.csv file.
 
 How to compile:
-g++ main.cpp cell.cpp commercial.cpp industrial.cpp residential.cpp utilities.cpp
+g++ main.cpp cell.cpp commercial.cpp industrial.cpp residential.cpp utilities.cpp pollution.cpp initialization.cpp output.cpp
 
 How to run:
-.\a.out
+Linux/CELL: ./a.out
+Windows: .\a.exe
 
 Bonus:
     Pollution is represented as parenthesis () surrounding each cell with the ammount of pollution increasing the amount of parenthesis surrounding
