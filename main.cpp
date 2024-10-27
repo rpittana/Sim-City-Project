@@ -11,7 +11,7 @@
 
 using namespace std;
 
-ifstream config("config.txt"); //config file
+string configFile;
 string regionFile;
 int timeStepMax;
 int refreshRate;
@@ -19,14 +19,18 @@ string line;
 vector<vector<Cell*>> grid; // main 2d grid of cells
 int workers;
 int goods;
+int totalComPop;
+int totalIndPop;
+int totalResPop;
+int totalPol;
 
 void print() {
     for (int i = 0; i < grid.size(); i++) {
         for (int j = 0; j < grid[i].size(); j++) {
-            if(grid[i][j]->getPopulation() > 0) {
+            if(grid[i][j]->getPopulation() > 0) { //show the population if its greater than 0
                 cout<<grid[i][j]->getPopulation()<< " ";
             }
-            else{
+            else{ //else show the type
                 cout<<grid[i][j]->getType()<<" ";
             }
         }
@@ -34,7 +38,72 @@ void print() {
     }
 }
 
+void printWithPollution(int x1, int y1, int x2, int y2) {
+    for(int x = x1; x < x2; x++) {
+        for(int y = y1; y < y2; y++) {
+            if(grid[x][y]->getPopulation() > 0) { //show the population if its greater than 0
+                if(grid[x][y]->getPollution() > 0) {
+                    for(int i = 0; i < grid[x][y]->getPollution(); i++) { //add () around the cell to simulate pollution
+                        cout<<"(";
+                    }
+                    cout<<grid[x][y]->getPopulation();
+                    for(int i = 0; i < grid[x][y]->getPollution(); i++) {
+                        cout<<")";
+                    }
+                    cout<<" ";
+                } else { //otherwise just show the population if pollution is 0
+                    cout<<grid[x][y]->getPopulation()<< " ";
+                }
+                
+            }
+            else{ //else show the type
+                if(grid[x][y]->getPollution() > 0) {
+                    for(int i = 0; i < grid[x][y]->getPollution(); i++) { //add () around the cell to simulate pollution
+                        cout<<"(";
+                    }
+                    cout<<grid[x][y]->getType();
+                    for(int i = 0; i < grid[x][y]->getPollution(); i++) {
+                        cout<<")";
+                    }
+                    cout<<" ";
+                } else { //otherwise just show the type if pollution is 0
+                    cout<<grid[x][y]->getType()<<" ";
+                }
+            }
+        }
+        cout << endl; //new line for each row
+    }
+}
+
+void spreadPollution() { //function to spread pollution
+    for (int x = 0; x < grid.size(); x++) {
+        for (int y = 0; y < grid[x].size(); y++) {
+            if(grid[x][y]->getType() == 'I') { //if the cell is an industrial cell
+                int basePol = grid[x][y]->getPopulation(); //base pollution
+                for(int pol = basePol; pol > 0; pol--) {
+                    for(int i = -(basePol - pol); i <= (basePol - pol); i++) { //loops through adjacent tiles
+                        for(int j = -(basePol - pol); j <= (basePol - pol); j++) {
+                            int newY =  y + i;
+                            int newX = x + j;
+                            if(newX >= 0 && newX < grid[0].size() && newY >= 0 && newY < grid.size()) { //make sure its not checking cells that are out of bounds
+                                if(grid[newX][newY]->getPollution() < pol) { //if the pollution of the current cell is smaller than what it should be, replace it
+                                    grid[newX][newY]->setPollution(pol);
+                                }
+                            }
+                            
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 int main() {
+    //prompt for config file
+    cout<<"Name of config file (include extension ex. config.txt): ";
+    cin >> configFile;
+    ifstream config(configFile); //config file
     //read in config file
     while (getline(config, line)) {
             istringstream iss(line);
@@ -169,6 +238,7 @@ int main() {
             }
             if(workers >= 1 && goods >= 1) {
                 winnerCell->grow();
+                totalComPop++;
                 workers--;
                 goods--;
                 winnerCell->setGrowth(false);
@@ -197,6 +267,7 @@ int main() {
             }
             if(workers >= 2) {
                 winnerCell->grow();
+                totalIndPop++;
                 workers = workers - 2;
                 goods++;
                 winnerCell->setGrowth(false);
@@ -209,6 +280,7 @@ int main() {
 
         for(int i = 0; i < residentialList.size(); i++) {
             residentialList[i]->grow();
+            totalResPop++;
             wasChange = true;
             workers++;
         }
@@ -233,6 +305,11 @@ int main() {
     cout<<endl<<"Final Region State:"<<endl;
     print();
     cout<<"Workers: "<<workers<<", Goods: "<<goods<<endl;
+    cout<<"Total commercial population: "<<totalComPop<<", Total industrial population: "<<totalIndPop<<", Total residential population: "<<totalResPop<<endl;
+    cout<<endl<<"Final Regional Pollution State: "<<endl;
+    spreadPollution();
+    printWithPollution(0,0,grid.size(),grid[0].size());
+
 }
 
 

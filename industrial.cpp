@@ -1,4 +1,4 @@
-#include "Industrial.h"
+#include "industrial.h"
 Industrial::Industrial(int y, int x) : Cell(y, x) {
     displayChar = 'I';
 }

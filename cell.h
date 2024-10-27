@@ -21,12 +21,15 @@ class Cell {
         void grow();
         virtual bool hasPower();
         int getAdjacentPopulation();
+        int getPollution();
+        void setPollution(int pol);
     protected:
         vector<Cell*> neighbors;
         int population;
         int xCoord;
         int yCoord;
         bool setToGrow;
+        int pollution;
 };
 
 #endif

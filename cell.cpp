@@ -5,6 +5,7 @@ Cell::Cell(int y, int x) {
     yCoord = y;
     population = 0;
     setToGrow = false;
+    pollution = 0;
 }
 vector<Cell*> Cell::getNeighbors() {
     return neighbors;
@@ -50,4 +51,12 @@ int Cell::getAdjacentPopulation() { //returns the total population of all surron
         totalPop = totalPop + neighbors[i]->getPopulation();
     }
     return totalPop;
+}
+
+int Cell::getPollution() {
+    return pollution;
+}
+
+void Cell::setPollution(int pol) {
+    pollution = pol;
 }
