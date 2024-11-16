@@ -1,0 +1,30 @@
+#ifndef BUGATTACK_H
+#define BUGATTACK_H
+
+#include "cell.h"
+#include <vector>
+
+class Bug {
+public:
+    Bug(int startX, int startY, char type);
+    void move();
+    void attack();
+    bool isAdjacentToCell(Cell* cell);
+    void setTargetCell(Cell* target);
+    void print() const;
+    void setX(int newX);
+    void setY(int newY);
+    int getX(int x);
+    int getY(int y);
+
+
+private:
+    int x, y; //bug's current position
+    Cell* target; //the cell the bug is attacking
+    char type; //bug type ('@')
+};
+
+//function to simulate bug attacks
+void simulateBugAttack(std::vector<std::vector<Cell*>>& grid);
+
+#endif
