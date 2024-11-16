@@ -32,3 +32,6 @@ Bonus:
     the cell. This feature allows the user to understand how much pollution a cell has AS WELL as its type or population.
     Example: (-) A road with a pollution of 1, ((2)) A industrial cell with a population of 2 and a pollution of 1.
 No makefile
+
+Project 2:
+Created bugAttack.cpp and bugAttack.h, fully implemented bugAttack.h and 50% of the project
