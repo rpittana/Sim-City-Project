@@ -6,6 +6,7 @@
 #include "pollution.h"
 #include "initialization.h"
 #include "output.h"
+#include "bugAttack.h"
 #include <algorithm>
 #include <vector>
 #include <iostream>

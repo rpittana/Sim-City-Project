@@ -21,7 +21,7 @@ DO NOT use txt files that were created in Windows or have the \r hex code symbol
 otherwise the program will not correctly read in the name of the region.csv file.
 
 How to compile:
-g++ main.cpp cell.cpp commercial.cpp industrial.cpp residential.cpp utilities.cpp pollution.cpp initialization.cpp output.cpp
+g++ main.cpp cell.cpp commercial.cpp industrial.cpp residential.cpp utilities.cpp pollution.cpp initialization.cpp output.cpp bugAttack.cpp
 
 How to run:
 Linux/CELL: ./a.out

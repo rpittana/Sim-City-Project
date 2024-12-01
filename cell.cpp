@@ -60,3 +60,11 @@ int Cell::getPollution() {
 void Cell::setPollution(int pol) {
     pollution = pol;
 }
+
+void Cell::reducePop() {
+    population--;
+    if(population == 0) {
+        //displayChar = '#';
+    }
+    
+}

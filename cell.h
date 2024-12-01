@@ -23,6 +23,7 @@ class Cell {
         int getAdjacentPopulation();
         int getPollution();
         void setPollution(int pol);
+        void reducePop();
     protected:
         vector<Cell*> neighbors;
         int population;
