@@ -34,4 +34,4 @@ Bonus:
 No makefile
 
 Project 2:
-Created bugAttack.cpp and bugAttack.h, fully implemented bugAttack.h and 50% of the project
+Added bugAttack.cpp and bugAttack.h

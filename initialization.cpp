@@ -32,46 +32,49 @@ void readConfigFile(const string& configFile) {
 void readRegionFile(const string& regionFile) {
     ifstream region(regionFile);
     string line;
-    int tempY = 0;
+    int tempY = 0;  // Keep track of the row index
 
     while (getline(region, line)) {
         vector<Cell*> row;
         stringstream ss(line);
         string item;
+        int tempX = 0;
 
         while (getline(ss, item, ',')) {
             switch(item[0]) {
                 case 'R':
-                    row.push_back(new Residential(tempY, grid.size()));
+                    row.push_back(new Residential(tempY, tempX));
                     break;
                 case 'I':
-                    row.push_back(new Industrial(tempY, grid.size()));
+                    row.push_back(new Industrial(tempY, tempX));
                     break;
                 case 'C':
-                    row.push_back(new Commercial(tempY, grid.size()));
+                    row.push_back(new Commercial(tempY, tempX));
                     break;
                 case '-':
-                    row.push_back(new Utilities(tempY, grid.size(), '-'));
+                    row.push_back(new Utilities(tempY, tempX, '-'));
                     break;
                 case 'T':
-                    row.push_back(new Utilities(tempY, grid.size(), 'T'));
+                    row.push_back(new Utilities(tempY, tempX, 'T'));
                     break;
                 case '#':
-                    row.push_back(new Utilities(tempY, grid.size(), '#'));
+                    row.push_back(new Utilities(tempY, tempX, '#'));
                     break;
                 case 'P':
-                    row.push_back(new Utilities(tempY, grid.size(), 'P'));
+                    row.push_back(new Utilities(tempY, tempX, 'P'));
                     break;
                 case ' ':
-                    row.push_back(new Cell(tempY, grid.size()));
+                    row.push_back(new Cell(tempY, tempX));
                     break;
             }
-            tempY++;
+            tempX++;
         }
 
         grid.push_back(row);
+        tempY++;
     }
 }
+
 
 void initializeGrid() {
     // Add neighbors

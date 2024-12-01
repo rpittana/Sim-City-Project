@@ -78,7 +78,7 @@ int main() {
         Cell* winnerCell; //we are going to pick a winning Cell that gets to grow after competing for limited resources which is assumed the first one from the list after sorting
         //Commercial priortization
         for(int k = 0; k < commercialList.size(); k++) { 
-            std::sort(commercialList.begin(), commercialList.end(), [](Cell* a, Cell* b) {
+            sort(commercialList.begin(), commercialList.end(), [](Cell* a, Cell* b) {
                 return *a < *b; // dereference pointers to use the overloaded operator
             });
             winnerCell = commercialList[0];
@@ -100,7 +100,7 @@ int main() {
                 goods--;
                 winnerCell->setGrowth(false);
                 //remove the winnerCell from the list
-                commercialList.erase(std::remove_if(commercialList.begin(), commercialList.end(),[winnerCell](Cell* cell) { return cell == winnerCell; }),commercialList.end());
+                commercialList.erase(remove_if(commercialList.begin(), commercialList.end(),[winnerCell](Cell* cell) { return cell == winnerCell; }),commercialList.end());
                 wasChange = true;
             }
             
@@ -197,6 +197,12 @@ int main() {
     }
     cout<<"Total specified commercial population: "<<totalComPop<<", Total specified industrial population: "<<totalIndPop<<", Total specified residential population: "<<totalResPop<<endl;
     cout<<"Total Pollution: "<<totalPol<<endl;
+
+    cout<<endl<<endl<<endl;
+    cout<<"Hit any button to run the bug attack simulation"<<endl;
+    system("pause");
+    simulateBugAttack(grid);
+
 }
 
 

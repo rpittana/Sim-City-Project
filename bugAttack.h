@@ -7,8 +7,9 @@
 class Bug {
 public:
     Bug(int startX, int startY);
-    void move();
+    void move(std::vector<std::vector<Cell*>>& grid);
     void attack();
+    void bugPrint();
     bool isAdjacentToCell(Cell* cell);
     void setTargetCell(Cell* target);
     void selectNewTarget(std::vector<Cell*>& industrial, std::vector<Cell*>& commercial, std::vector<Cell*>& residential);
@@ -16,8 +17,8 @@ public:
     void print() const;
     void setX(int newX);
     void setY(int newY);
-    int getX(int x);
-    int getY(int y);
+    int getX();
+    int getY();
 
 
 private:
