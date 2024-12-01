@@ -199,8 +199,8 @@ int main() {
     cout<<"Total Pollution: "<<totalPol<<endl;
 
     cout<<endl<<endl<<endl;
-    cout<<"Hit any button to run the bug attack simulation"<<endl;
-    system("pause");
+    cout<<"Hit enter to run through the bug attack simulation"<<endl;
+    cin.get();
     simulateBugAttack(grid);
 
 }

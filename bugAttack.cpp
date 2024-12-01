@@ -121,7 +121,7 @@ void Bug::bugPrint() {
         }
         cout << endl;
     }
-    system("pause");
+    cin.get();
 }
 
 void simulateBugAttack(std::vector<std::vector<Cell*>>& grid) {
